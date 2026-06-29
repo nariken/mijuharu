@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミジュハル｜AIでゲーム、作ってます</title>
+<meta name="description" content="ミジュハルのゲームハブ。AIで作った2つのゲームで遊べるよ！">
+<meta property="og:title" content="ミジュハル｜AIでゲーム、作ってます">
+<meta property="og:description" content="AIで作ったゲームで遊べるよ！">
+<style>
+  :root{ --blue:#7ec8ec; --blue2:#4ba3d8; --cream:#fbf0d6; --orange:#f6a13a; --ink:#2b3a55; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+    min-height:100dvh; color:var(--ink);
+    background:linear-gradient(180deg,#bfe9ff 0%,#dff4ff 45%,#fff7e6 100%);
+    display:flex; align-items:center; justify-content:center; padding:28px 18px;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ふわふわ雲 */
+  body::before,body::after{ content:""; position:fixed; border-radius:50%; background:rgba(255,255,255,.7); filter:blur(2px); z-index:0; }
+  body::before{ width:140px; height:60px; top:12%; left:8%; box-shadow:60px 10px 0 -8px rgba(255,255,255,.7); }
+  body::after{ width:120px; height:54px; top:24%; right:6%; box-shadow:-50px 14px 0 -10px rgba(255,255,255,.6); }
+  .card{ position:relative; z-index:1; width:100%; max-width:420px; text-align:center; }
+  .avatar{ width:172px; height:188px; margin:0 auto 6px; filter:drop-shadow(0 10px 18px rgba(43,58,85,.22)); animation:bob 3.4s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-9px) } }
+  h1{ font-size:40px; letter-spacing:2px; margin-top:6px; color:#1f6fa0; text-shadow:0 2px 0 #fff; }
+  .tag{ font-size:16px; font-weight:700; color:#4a6a86; margin:8px 0 4px; }
+  .pill{ display:inline-block; background:#fff; border:2px solid var(--blue); color:#2e7fb0; font-weight:800; font-size:13px; padding:5px 14px; border-radius:999px; margin-top:6px; }
+  .links{ margin:26px 0 8px; display:flex; flex-direction:column; gap:16px; }
+  a.game{
+    display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink);
+    background:#fff; border:3px solid #ffffff; border-radius:22px; padding:16px 18px;
+    box-shadow:0 8px 0 rgba(75,163,216,.28), 0 12px 22px rgba(43,58,85,.12);
+    transition:transform .12s ease, box-shadow .12s ease; font-weight:800;
+  }
+  a.game:hover,a.game:active{ transform:translateY(4px); box-shadow:0 4px 0 rgba(75,163,216,.28),0 8px 14px rgba(43,58,85,.12); }
+  a.game .emoji{ font-size:34px; width:54px; height:54px; flex:0 0 54px; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#eaf7ff,#d4eeff); border-radius:16px; }
+  a.game .txt{ text-align:left; line-height:1.25; }
+  a.game .ttl{ font-size:19px; }
+  a.game .sub{ font-size:12px; color:#7d93a8; font-weight:700; }
+  a.game .arrow{ margin-left:auto; font-size:22px; color:var(--blue2); }
+  .foot{ margin-top:22px; font-size:12.5px; color:#6d8398; font-weight:700; }
+  .foot a{ color:#2e7fb0; text-decoration:none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <!-- ミジュマル風フードをかぶったキッズ -->
+    <svg class="avatar" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ミジュハルのアイコン">
+      <defs>
+        <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#5aafe0"/></linearGradient>
+        <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#f0902f"/></linearGradient>
+      </defs>
+      <!-- 耳 -->
+      <g>
+        <ellipse cx="44" cy="58" rx="22" ry="29" fill="#5aafe0" transform="rotate(-20 44 58)"/>
+        <ellipse cx="156" cy="58" rx="22" ry="29" fill="#5aafe0" transform="rotate(20 156 58)"/>
+        <ellipse cx="46" cy="60" rx="11" ry="15" fill="#fbf0d6" transform="rotate(-20 46 60)"/>
+        <ellipse cx="154" cy="60" rx="11" ry="15" fill="#fbf0d6" transform="rotate(20 154 60)"/>
+      </g>
+      <!-- フード本体 -->
+      <ellipse cx="100" cy="100" rx="84" ry="82" fill="url(#hood)"/>
+      <!-- 前髪トゲ（ミジュマルの羽根） -->
+      <path d="M100 8 C112 30 110 44 100 52 C90 44 88 30 100 8 Z" fill="#fbf0d6" stroke="#e9dcb8" stroke-width="1.5"/>
+      <!-- 顔まわりのクリーム -->
+      <ellipse cx="100" cy="116" rx="60" ry="58" fill="#fbf0d6"/>
+      <!-- 子どもの顔 -->
+      <ellipse cx="100" cy="120" rx="47" ry="45" fill="#ffd2ac"/>
+      <!-- 前髪（茶） -->
+      <path d="M62 100 C72 84 128 84 138 100 C126 92 74 92 62 100 Z" fill="#6b4a32"/>
+      <path d="M70 95 q14 -14 30 -12 q16 -2 30 12 q-30 -8 -60 0 Z" fill="#7a5638"/>
+      <!-- ほっぺ -->
+      <ellipse cx="74" cy="132" rx="9" ry="6" fill="#ff9aa0" opacity=".75"/>
+      <ellipse cx="126" cy="132" rx="9" ry="6" fill="#ff9aa0" opacity=".75"/>
+      <!-- 目 -->
+      <ellipse cx="84" cy="120" rx="6.5" ry="8.5" fill="#2b3a55"/>
+      <ellipse cx="116" cy="120" rx="6.5" ry="8.5" fill="#2b3a55"/>
+      <circle cx="86" cy="117" r="2.2" fill="#fff"/>
+      <circle cx="118" cy="117" r="2.2" fill="#fff"/>
+      <!-- 鼻・口 -->
+      <path d="M97 130 q3 3 6 0" fill="none" stroke="#c98b63" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M88 140 q12 12 24 0" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linecap="round"/>
+      <!-- えり -->
+      <path d="M58 168 q42 26 84 0 q-10 22 -42 22 q-32 0 -42 -22 Z" fill="#5aafe0"/>
+      <!-- 胸のホタテ（スカルチョップ風） -->
+      <g transform="translate(100 196)">
+        <path d="M-26 0 A26 26 0 0 1 26 0 Z" fill="url(#shell)" stroke="#d9802a" stroke-width="2"/>
+        <path d="M0 0 L0 -25 M-13 -1 L-9 -22 M13 -1 L9 -22" stroke="#e2913a" stroke-width="2" fill="none" opacity=".7"/>
+        <circle cx="0" cy="-3" r="4.5" fill="#fff3df" stroke="#d9802a" stroke-width="1.5"/>
+      </g>
+    </svg>
+
+    <h1>ミジュハル</h1>
+    <p class="tag">AIでゲーム、作ってます 🎮</p>
+    <span class="pill">見習いクリエイター</span>
+
+    <nav class="links">
+      <a class="game" href="https://nariken.github.io/balloon-rise-game/" target="_blank" rel="noopener">
+        <span class="emoji">🎈</span>
+        <span class="txt"><span class="ttl">風船を割るな！</span><br><span class="sub">電柱や障害物をよけて記録をのばそう</span></span>
+        <span class="arrow">▶</span>
+      </a>
+      <a class="game" href="https://nariken.github.io/white-line-game/" target="_blank" rel="noopener">
+        <span class="emoji">🛣️</span>
+        <span class="txt"><span class="ttl">白線の上を落ちるな！</span><br><span class="sub">白線の上でバランスをとってすすめ</span></span>
+        <span class="arrow">▶</span>
+      </a>
+    </nav>
+
+    <p class="foot">🛠️ ぜんぶAIで作ったよ ｜ つくりかたはパパ <a href="https://x.com/nariken" target="_blank" rel="noopener">@nariken</a> で</p>
+  </main>
+</body>
+</html>
